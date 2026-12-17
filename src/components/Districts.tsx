@@ -20,10 +20,10 @@ export function Districts() {
         </p>
         <div className="dist-grid">
           {DISTRICTS.map(({ name, tagline }) => (
-            <div className="dist rv" key={name}>
+            <div className={name === "And more" ? "dist alt rv" : "dist rv"} key={name}>
               <div className="bar" />
-              <div className="nm">{name}</div>
-              <div className="mt">{tagline}</div>
+              <div className="nm title">{name}</div>
+              <div className="mt micro">{tagline}</div>
             </div>
           ))}
         </div>

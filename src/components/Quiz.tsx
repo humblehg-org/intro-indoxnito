@@ -148,8 +148,8 @@ export function Quiz() {
                 Skip
               </button>
             ) : (
-              <button type="button" className="btn sm" onClick={advance}>
-                {isLast ? "Finish" : "Next"} <span className="ar">→</span>
+              <button type="button" className="btn" onClick={advance}>
+                {isLast ? "Finish" : "Next"} <span className="ar">↗</span>
               </button>
             )}
           </div>
@@ -176,12 +176,12 @@ export function Quiz() {
               placeholder="you@email.com (optional)"
               autoComplete="email"
             />
-            <button className="btn sm" type="submit" disabled={sending}>
+            <button className="btn" type="submit" disabled={sending}>
               {sending ? (
                 "Sending…"
               ) : (
                 <>
-                  I’m in <span className="ar">→</span>
+                  I’m in <span className="ar">↗</span>
                 </>
               )}
             </button>
@@ -191,7 +191,7 @@ export function Quiz() {
               That did not go through. Please try again in a moment.
             </div>
           )}
-          <div className="end-note">No account, no spam. Just a heads up when we open.</div>
+          <div className="end-note micro">No account, no spam. Just a heads up when we open.</div>
         </div>
       )}
 

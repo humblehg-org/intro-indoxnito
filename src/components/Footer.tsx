@@ -4,14 +4,14 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
+        <div className="foot-cta">
+          <a className="cta-text" href="#quiz">
+            <span className="g">Find your people</span> <span className="ar">↗</span>
+          </a>
+        </div>
         <div className="foot">
-          <div>
-            <div className="logo" style={{ marginBottom: 10 }}>
-              <Logo />
-            </div>
-            <div className="tag">
-              <span className="g">Find your people.</span>
-            </div>
+          <div className="logo">
+            <Logo />
           </div>
           <div className="meta">
             Indoxnito is launching very soon.

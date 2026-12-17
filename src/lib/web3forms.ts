@@ -1,3 +1,4 @@
+import { getAttribution } from "./attribution";
 import { QUESTIONS, type Answers } from "./quiz";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
@@ -32,6 +33,8 @@ export async function submitResponse(answers: Answers, email: string): Promise<S
         from_name: "Indoxnito Landing Page",
         email: email || "no-email-provided",
         ...fields,
+        // Which creator, ad or post sent this visitor. Empty when they came without UTM tags.
+        ...getAttribution(),
         page: window.location.href,
       }),
     });
