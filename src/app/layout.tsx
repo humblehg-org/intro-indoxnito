@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { RedditPixel } from "@/components/RedditPixel";
 import "./globals.css";
 
 const allo = localFont({
@@ -28,7 +29,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={allo.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <RedditPixel />
+      </body>
     </html>
   );
 }

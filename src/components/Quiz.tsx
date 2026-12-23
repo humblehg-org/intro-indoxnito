@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { QUESTIONS, type Answers } from "@/lib/quiz";
+import { trackSurveyCompleted } from "@/lib/reddit-pixel";
 import { submitResponse } from "@/lib/web3forms";
 
 type Phase = "questions" | "email" | "done";
@@ -83,7 +84,10 @@ export function Quiz() {
     const result = await submitResponse(answers, email);
     setSending(false);
 
-    if (result.ok) setPhase("done");
+    if (result.ok) {
+      trackSurveyCompleted();
+      setPhase("done");
+    }
     else setFailed(true);
   }
 
