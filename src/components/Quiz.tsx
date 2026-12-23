@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { track } from "@/lib/analytics";
 import { QUESTIONS, type Answers } from "@/lib/quiz";
 import { trackMetaCustom, trackMetaLead } from "@/lib/meta-pixel";
 import { trackRedditCustom, trackSurveyCompleted } from "@/lib/reddit-pixel";
@@ -40,12 +41,24 @@ export function Quiz() {
     if (interacted.current) headingRef.current?.focus({ preventScroll: true });
   }, [index, phase]);
 
-  function advance() {
+  function advance(value: string | string[] | undefined) {
     interacted.current = true;
+    const skipped = !value?.length;
+
+    track("quiz_question_completed", {
+      question_id: question.id,
+      question_number: index + 1,
+      skipped,
+      // Free text can contain personal data, so it never goes to PostHog.
+      ...(!skipped && question.type !== "open" && { answer: value }),
+    });
+
     if (isLast) {
       // The "thanks" screen appears: every question has been answered or skipped.
       trackMetaCustom("SurveyCompleted");
       trackRedditCustom("SurveyCompleted");
+      const answered = Object.values({ ...answers, [question.id]: value }).filter((a) => a?.length);
+      track("quiz_completed", { answered_count: answered.length });
       setPhase("email");
     }
     else setIndex(index + 1);
@@ -56,7 +69,7 @@ export function Quiz() {
     setAnswers({ ...answers, [question.id]: option });
     advanceTimer.current = setTimeout(() => {
       advanceTimer.current = null;
-      advance();
+      advance(option);
     }, AUTO_ADVANCE_MS);
   }
 
@@ -72,7 +85,7 @@ export function Quiz() {
   function skip() {
     if (advanceTimer.current) return;
     setAnswers({ ...answers, [question.id]: undefined });
-    advance();
+    advance(undefined);
   }
 
   function back() {
@@ -98,9 +111,12 @@ export function Quiz() {
         trackMetaCustom("WaitlistJoined");
         trackRedditCustom("WaitlistJoined");
       }
+      track("waitlist_submitted", { has_email: email !== "" });
       setPhase("done");
+    } else {
+      track("waitlist_submit_failed", { reason: result.reason });
+      setFailed(true);
     }
-    else setFailed(true);
   }
 
   return (
@@ -164,7 +180,7 @@ export function Quiz() {
                 Skip
               </button>
             ) : (
-              <button type="button" className="btn" onClick={advance}>
+              <button type="button" className="btn" onClick={() => advance(answer)}>
                 {isLast ? "Finish" : "Next"} <span className="ar">↗</span>
               </button>
             )}

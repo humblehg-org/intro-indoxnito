@@ -1,3 +1,5 @@
+import { TrackedLink } from "./TrackedLink";
+
 const REASSURANCES = ["No sign-up needed", "5 quick questions", "No real name, ever"];
 
 export function Hero() {
@@ -17,12 +19,12 @@ export function Hero() {
           building it, and we want your take first.
         </p>
         <div className="cta-row rv">
-          <a className="btn" href="#quiz">
+          <TrackedLink cta="help_shape_it" className="btn" href="#quiz">
             Help shape it <span className="ar">↗</span>
-          </a>
-          <a className="btn ghost" href="#what">
+          </TrackedLink>
+          <TrackedLink cta="what_is_indoxnito" className="btn ghost" href="#what">
             What is Indoxnito?
-          </a>
+          </TrackedLink>
         </div>
         <div className="reassure rv">
           {REASSURANCES.map((text) => (

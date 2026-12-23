@@ -1,6 +1,6 @@
 # Implementasi PostHog untuk Indoxnito LP
 
-Panduan memasang PostHog di proyek Next.js ini. **Kode di bawah belum dipasang di `src/`**; ikuti langkah 1–6 untuk mengaktifkannya.
+Panduan memasang PostHog di proyek Next.js ini. **Kode di bawah sudah dipasang di `src/`** dan hanya aktif di `intro.indoxnito.com`. Token dan host ditulis di `src/instrumentation-client.ts`, jadi tidak perlu environment variable (langkah 2). Yang tetap wajib: nyalakan **Enable cookieless tracking** di project PostHog (langkah 1).
 
 Kode ini sudah dicoba di salinan proyek (Next.js 16.5.2, posthog-js 1.462.0): lint dan build lolos, dan isi request yang keluar dari browser sudah diperiksa. Yang belum dicoba adalah pengiriman ke project PostHog sungguhan, karena butuh token kalian.
 
