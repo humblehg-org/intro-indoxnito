@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { MetaPixel } from "@/components/MetaPixel";
 import { RedditPixel } from "@/components/RedditPixel";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <RedditPixel />
+        <MetaPixel />
       </body>
     </html>
   );

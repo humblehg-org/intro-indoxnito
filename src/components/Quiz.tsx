@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { QUESTIONS, type Answers } from "@/lib/quiz";
+import { trackMetaLead } from "@/lib/meta-pixel";
 import { trackSurveyCompleted } from "@/lib/reddit-pixel";
 import { submitResponse } from "@/lib/web3forms";
 
@@ -86,6 +87,7 @@ export function Quiz() {
 
     if (result.ok) {
       trackSurveyCompleted();
+      trackMetaLead();
       setPhase("done");
     }
     else setFailed(true);
