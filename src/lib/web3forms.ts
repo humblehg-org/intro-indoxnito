@@ -31,7 +31,10 @@ export async function submitResponse(answers: Answers, email: string): Promise<S
         access_key: accessKey,
         subject: "Indoxnito LP — new response",
         from_name: "Indoxnito Landing Page",
-        email: email || "no-email-provided",
+        // Email is optional. Leave the field out when it is empty: a placeholder that is not a
+        // real address appears to send the response to the Web3Forms spam tab.
+        ...(email ? { email } : {}),
+        left_email: email ? "yes" : "no",
         ...fields,
         // Which creator, ad or post sent this visitor. Empty when they came without UTM tags.
         ...getAttribution(),
