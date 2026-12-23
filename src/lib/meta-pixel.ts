@@ -11,3 +11,9 @@ export function trackMetaLead() {
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
   if (typeof fbq === "function") fbq("track", "Lead");
 }
+
+/** Custom events Mas Yusuf asked for, to count finished surveys and waitlist sign-ups. */
+export function trackMetaCustom(event: "SurveyCompleted" | "WaitlistJoined") {
+  const fbq = (window as unknown as { fbq?: Fbq }).fbq;
+  if (typeof fbq === "function") fbq("trackCustom", event);
+}

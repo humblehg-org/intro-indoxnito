@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { QUESTIONS, type Answers } from "@/lib/quiz";
-import { trackMetaLead } from "@/lib/meta-pixel";
+import { trackMetaCustom, trackMetaLead } from "@/lib/meta-pixel";
 import { trackSurveyCompleted } from "@/lib/reddit-pixel";
 import { submitResponse } from "@/lib/web3forms";
 
@@ -42,7 +42,11 @@ export function Quiz() {
 
   function advance() {
     interacted.current = true;
-    if (isLast) setPhase("email");
+    if (isLast) {
+      // The "thanks" screen appears: every question has been answered or skipped.
+      trackMetaCustom("SurveyCompleted");
+      setPhase("email");
+    }
     else setIndex(index + 1);
   }
 
@@ -88,6 +92,8 @@ export function Quiz() {
     if (result.ok) {
       trackSurveyCompleted();
       trackMetaLead();
+      // Only when the visitor actually left an email for the waitlist.
+      if (email) trackMetaCustom("WaitlistJoined");
       setPhase("done");
     }
     else setFailed(true);
