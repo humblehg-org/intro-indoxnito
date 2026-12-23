@@ -1,17 +1,23 @@
 /**
- * Reddit Pixel for the Indoxnito Reddit Ads account.
- * The pixel ID is public by design (it is visible in the page source), so it lives here
- * instead of in an env var. Change it here if the ad account changes.
+ * Reddit Pixel "Indoxnito Social Media Interest-Based" (Reddit Business Manager → Pixels).
+ * Not the old "Indoxnito Crypto" pixel (a2_hwxf5g05lbqh).
+ * The pixel ID is public by design, so it lives here instead of in an env var.
  */
-export const REDDIT_PIXEL_ID = "a2_hwxf5g05lbqh";
+export const REDDIT_PIXEL_ID = "p2_1brciojsnr79n";
 
 type Rdt = (...args: unknown[]) => void;
 
-/**
- * Tells Reddit that a visitor finished the survey. Reddit Ads campaigns optimise for this
- * "Lead" conversion. Sends no answers and no email.
- */
+function rdt(...args: unknown[]) {
+  const fn = (window as unknown as { rdt?: Rdt }).rdt;
+  if (typeof fn === "function") fn(...args);
+}
+
+/** A visitor submitted the survey ("I'm in" succeeded). Sends no answers and no email. */
 export function trackSurveyCompleted() {
-  const rdt = (window as unknown as { rdt?: Rdt }).rdt;
-  if (typeof rdt === "function") rdt("track", "Lead");
+  rdt("track", "Lead");
+}
+
+/** Same custom events as Meta, so both platforms count the same moments. */
+export function trackRedditCustom(event: "SurveyCompleted" | "WaitlistJoined") {
+  rdt("track", "Custom", { customEventName: event });
 }
