@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { MetaPixel } from "@/components/MetaPixel";
 import { RedditPixel } from "@/components/RedditPixel";
+import { XPixel } from "@/components/XPixel";
 import "./globals.css";
 
 const allo = localFont({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <RedditPixel />
         <MetaPixel />
+        <XPixel />
       </body>
     </html>
   );

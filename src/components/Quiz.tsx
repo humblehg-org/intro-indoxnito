@@ -6,6 +6,7 @@ import { QUESTIONS, type Answers } from "@/lib/quiz";
 import { trackMetaCustom, trackMetaLead } from "@/lib/meta-pixel";
 import { trackRedditCustom, trackSurveyCompleted } from "@/lib/reddit-pixel";
 import { submitResponse } from "@/lib/web3forms";
+import { trackXEvent } from "@/lib/x-pixel";
 
 type Phase = "questions" | "email" | "done";
 
@@ -57,6 +58,7 @@ export function Quiz() {
       // The "thanks" screen appears: every question has been answered or skipped.
       trackMetaCustom("SurveyCompleted");
       trackRedditCustom("SurveyCompleted");
+      trackXEvent("SurveyCompleted");
       const answered = Object.values({ ...answers, [question.id]: value }).filter((a) => a?.length);
       track("quiz_completed", { answered_count: answered.length });
       setPhase("email");
@@ -110,6 +112,7 @@ export function Quiz() {
       if (email) {
         trackMetaCustom("WaitlistJoined");
         trackRedditCustom("WaitlistJoined");
+        trackXEvent("WaitlistJoined");
       }
       track("waitlist_submitted", { has_email: email !== "" });
       setPhase("done");
