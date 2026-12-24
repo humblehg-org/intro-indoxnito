@@ -6,7 +6,7 @@ export const X_PIXEL_ID = "r6a88";
 
 /** Event IDs from X Events Manager. Same two moments as the Meta and Reddit custom events. */
 const X_EVENT_IDS = {
-  SurveyCompleted: "tw-r6a88-rodek",
+  SurveyCompleted: "tw-r6a88-rodgm",
   WaitlistJoined: "tw-r6a88-rodes",
 } as const;
 
