@@ -1,6 +1,6 @@
 import { TrackedLink } from "./TrackedLink";
 
-const REASSURANCES = ["No sign-up needed", "5 quick questions", "No real name, ever"];
+const REASSURANCES = ["No sign-up needed", "6 quick questions", "No real name, ever"];
 
 export function Hero() {
   return (

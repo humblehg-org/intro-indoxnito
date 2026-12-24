@@ -17,7 +17,7 @@ export default function Home() {
             <div className="kick rv">Help shape Indoxnito</div>
             <h2 className="sec rv">Tell us about your feed</h2>
             <p className="sec-lead rv">
-              We are building the social platform we actually want to use. Five quick questions, no
+              We are building the social platform we actually want to use. Six quick questions, no
               sign-up. Your answers shape what we build.
             </p>
             <Quiz />
